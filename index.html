@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>한소연 | 초등교사</title>
-<meta name="description" content="대구사수초등학교 교사 한소연의 약력, 강의, 수업 웹앱">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<meta name="description" content="대구사수초등학교 교사 한소연의 온라인 명함, 강의 이력과 수업 웹앱">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@noonnu/kyobo-handwriting2020-a@0.1.0/index.css">
 <style>
   :root {
@@ -80,114 +80,64 @@
     .rows li { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 8px 0; }
     .apps { grid-template-columns: minmax(0, 1fr); }
   }
+
+  /* 명함 */
+  .desk { background: #E9E2D8; padding: clamp(28px, 6vw, 84px) 20px clamp(30px, 5vw, 64px); }
+  .flip { max-width: 940px; margin: 0 auto; perspective: 2200px; }
+  .inner { position: relative; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.3,.8,.3,1); }
+  .flip.on .inner { transform: rotateY(180deg); }
+  .face { aspect-ratio: 9 / 5; border-radius: 8px; overflow: hidden; backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 2px 4px rgba(60,38,22,.12), 0 30px 60px rgba(60,38,22,.2); }
+  .front { position: relative; background: #FEFEFE; display: grid; grid-template-columns: minmax(0,1fr) 42%; }
+  .front .who { padding: 7% 0 7% 9%; display: flex; flex-direction: column; }
+  .front .name { font-size: clamp(48px, 8vw, 86px); letter-spacing: -.04em; }
+  .front .sign { width: clamp(80px, 11vw, 120px); margin: 0 0 8px 8px; }
+  .front .role { margin-top: 14px; font-size: clamp(16px, 2vw, 20px); font-weight: 500; }
+  .front .contact { margin: auto 0 0; padding: 0; border: 0; font-size: clamp(14px, 1.7vw, 17px); gap: 4px; }
+  .front .contact a { color: var(--ink); text-decoration: none; }
+  .front .contact a:hover { text-decoration: underline; }
+  .front .pic { width: 100%; height: 100%; object-fit: cover; object-position: center 8%; }
+  .back { position: absolute; inset: 0; transform: rotateY(180deg); background: #8B5E3C; color: #FBF5EC; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0 4%; padding: 7% 7% 6% 8%; }
+  .back .say { align-self: center; } .back blockquote { margin: 0; font-family: "KyoboHandwriting2020A", cursive; font-size: clamp(20px, 3.15vw, 33px); line-height: 1.6; } .back cite { display: block; margin-top: 16px; font-style: normal; font-size: 15px; color: #F1DFC9; }
+  .back .end { display: grid; justify-items: end; align-content: end; gap: 16px; } .back .s { width: clamp(84px, 11vw, 124px); } .back .qr { width: clamp(84px, 12.5vw, 128px); border-radius: 6px; }
+  .flip:not(.on) .back, .flip.on .front { visibility: hidden; transition: visibility 0s .45s; }
+  .flip.on .back, .flip:not(.on) .front { visibility: visible; transition: visibility 0s .2s; }
+  .acts { max-width: 940px; margin: 26px auto 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .acts a, .acts button { font: 600 16px/1 'Pretendard', sans-serif; color: var(--ink); background: #FEFEFE; border: 0; border-radius: 99px; padding: 15px 22px; text-decoration: none; cursor: pointer; }
+  .acts a:hover, .acts button:hover { background: var(--accent); color: #fff; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .col { max-width: 940px; margin: 0 auto; padding: clamp(48px, 7vw, 84px) 20px 20px; }
+  .col .sec { margin-bottom: 64px; scroll-margin-top: 24px; }
+  .sec h2 { font-size: 22px; letter-spacing: -.01em; color: var(--ink); }
+  .shots { display: grid; grid-template-columns: 1.35fr 1fr 1fr; grid-auto-rows: 220px; gap: 12px; }
+  .shots img { width: 100%; height: 100%; object-fit: cover; border-radius: 4px; }
+  .shots img:first-child { grid-row: span 2; } .shots img:nth-child(2) { grid-column: span 2; }
+  .ask { list-style: none; margin: 0; padding: 0; }
+  .ask li { padding: 20px 0; border-bottom: 1px solid var(--line); font-size: clamp(19px, 2.6vw, 25px); font-weight: 700; color: var(--ink); line-height: 1.5; letter-spacing: -.02em; }
+  .ask span { display: block; font-size: 16px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 56px; }
+  .note { margin: 10px auto 72px; } footer { max-width: 940px; padding-left: 20px; padding-right: 20px; }
+  @media (max-width: 640px) {
+    .face { aspect-ratio: 5 / 8; } .front { grid-template-columns: 1fr; grid-template-rows: 56% 1fr; }
+    .front .pic { order: -1; object-position: center 4%; } .front .who { padding: 6% 8% 8%; } .front .name { font-size: 50px; } .front .sign { width: 84px; } .front .role { margin-top: 6px; }
+    .back { grid-template-columns: 1fr; grid-template-rows: 1fr auto; padding: 12% 9% 8%; gap: 0; } .back .say { align-self: center; } .back blockquote { font-size: 22px; line-height: 1.7; } .back .end { grid-template-columns: 1fr auto; justify-items: start; align-items: end; width: 100%; } .back .s { width: 110px; } .back .qr { width: 92px; }
+    .shots { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; } .shots img:first-child { grid-row: auto; grid-column: span 2; height: 230px; } .shots { grid-auto-rows: auto; } .shots img { height: 150px; }
+    .two { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) { .inner { transition: none; } }
 </style>
 </head>
 <body>
-
-<main class="page">
-  <aside class="profile">
-    <img class="photo" src="img/profile.webp" alt="한소연 선생님 프로필 사진">
-    <p class="label">초등교사</p>
-    <div class="name-row">
-      <h1 class="name">한소연</h1>
-      <img class="sign" src="img/signature.png" alt="한소연 서명">
-    </div>
-    <p class="role">대구사수초등학교 교사</p>
-    <ul class="contact">
-      <li><span>메일</span><a href="mailto:hsy1800@gmail.com">hsy1800@gmail.com</a></li>
-      <li><span>블로그</span><a href="https://blog.naver.com/hsy1800" target="_blank" rel="noopener">blog.naver.com/hsy1800</a></li>
-    </ul>
-  </aside>
-
-  <div>
-    <figure class="note" style="margin-left:0">
-      <blockquote>“세상은 재미있는 곳이란다.<br>우리는 남들에게 이기거나 지려고 태어난 게 아니야.<br>내 몫만큼 즐겁게 살려고 온 것이지”</blockquote>
-      <cite>한상복, 『재미』</cite>
-    </figure>
-
-    <p class="intro">AI·디지털 수업 설계 <span class="dot"></span> 영어 말하기 <span class="dot"></span> 사회정서교육 <span class="dot"></span> 수업 웹앱 개발</p>
-
-    <section class="sec">
-      <h2>학력</h2>
-      <ul class="plain">
-        <li>대구교육대학교 교육대학원 초등영어교육전공 석사과정</li>
-        <li>대구교육대학교 초등교육과 졸업</li>
-      </ul>
-    </section>
-
-    <section class="sec">
-      <h2>현직</h2>
-      <ul class="plain">
-        <li>대구사수초등학교 교사, 6학년 담임</li>
-        <li>EBS 영어교육방송 활용교사 13기</li>
-        <li>대구창의융합교육원 해설지원단 AI·SW 영역</li>
-        <li>대구 초등 마음교육 연구회(사회정서교육 교사 연구회) 총무</li>
-      </ul>
-    </section>
-
-    <section class="sec">
-      <h2>강의</h2>
-      <ul class="rows">
-        <li><time>2026</time><div>1급 정교사 자격연수 「행복한 학급을 위한 마음 항해일지」 강사 <span class="org">대구연수원</span></div></li>
-        <li><time>2026</time><div>빅테크와 함께하는 AI·디지털 활용 영어수업 직무연수 강사 <span class="org">대구광역시교육청</span></div></li>
-        <li><time>2026</time><div>다문화교육 전문가 양성(심화과정) 직무연수 강사 <span class="org">대구광역시교육청</span></div></li>
-        <li><time>2026</time><div>새 학기 학급경영 연수 강사 <span class="org">대구연수원, 대구동평초</span></div></li>
-        <li><time>2026</time><div>천재 T셀파 수업 혁신 연구대회 수상자 릴레이 특강 강사 <span class="org">천재교육</span></div></li>
-        <li><time>2026</time><div>디지털새싹 캠프 교내 운영과 강사 2회, 1~6학년 42명 <span class="org">한국과학창의재단</span></div></li>
-        <li><time>2025~2026</time><div>온샘배움터 정착 연수 강사 다수 <span class="org">대구미래교육연구원</span></div></li>
-        <li><time>2025~2026</time><div>온샘화상 영어 말하기 수업 운영교사, 3개 과정 <span class="org">대구미래교육연구원</span></div></li>
-        <li><time>2025~2026</time><div>초등 찾아가는 SW·AI 교육 역량강화 연수 강사 다수 <span class="org">대구광역시교육청</span></div></li>
-        <li><time>2025</time><div>학부모 AI 디지털교과서 이해 교육 강사, 학부모 38명 <span class="org">대구삼영초</span></div></li>
-        <li><time>2024~2025</time><div>찾아가는 학교 컨설팅 코디네이터와 강사 <span class="org">한국과학창의재단</span></div></li>
-      </ul>
-    </section>
-
-    <section class="sec">
-      <h2>경력</h2>
-      <ul class="rows">
-        <li><time>2026</time><div>스쿨포유 원격수업 콘텐츠 강의교사, 영어 <span class="org">한국교육개발원</span></div></li>
-        <li><time>2026</time><div>과학관 AI 교육 교사연구회 연구자 <span class="org">국립중앙과학관</span></div></li>
-        <li><time>2026</time><div>이주배경학생 통합지원 챗봇 개발 협의회 위원 <span class="org">대구광역시교육청</span></div></li>
-        <li><time>2026</time><div>초등 사회정서교육 검토위원 <span class="org">한국교육개발원</span></div></li>
-        <li><time>2025</time><div>대구e-스터디 미래형 과정 TF <span class="org">대구미래교육연구원</span></div></li>
-        <li><time>2025~</time><div>대구사수초등학교 교사</div></li>
-        <li><time>2024</time><div>스쿨포유 원격수업 콘텐츠 강의교사, 과학 <span class="org">한국교육개발원</span></div></li>
-        <li><time>2023~2026</time><div>EBS 영어교육방송 활용교사 10~13기 <span class="org">한국교육방송공사</span></div></li>
-        <li><time>2022~2025</time><div>충청남도 초등교사, 보령대남초 등</div></li>
-      </ul>
-    </section>
-
-    <section class="sec">
-      <h2>수상</h2>
-      <ul class="rows">
-        <li><time>2026</time><div>2026년 EBSe·AI 펭톡 활용·확산 공모전 대상 <span class="org">한국교육방송공사</span></div></li>
-        <li><time>2025</time><div>2025 AI 펭톡 활용수업 우수사례 공모전 최우수상 <span class="org">한국교육방송공사 사장</span></div></li>
-        <li><time>2025</time><div>2025 천재 T셀파 수업 혁신 연구대회 우수상 <span class="org">천재교육</span></div></li>
-        <li><time>2023</time><div>교육장 표창, 환경교육 유공 <span class="org">충청남도보령교육지원청</span></div></li>
-      </ul>
-    </section>
-
-    <section class="sec">
-      <h2>자격과 연수</h2>
-      <ul class="rows">
-        <li><time>2026</time><div>Google 공인 트레이너 <span class="org">Google for Education</span></div></li>
-        <li><time>2024</time><div>교실혁명 선도교사 양성 연수 이수 <span class="org">한국교육학술정보원</span></div></li>
-      </ul>
-    </section>
-
-    <section class="sec">
-      <h2>연구와 집필</h2>
-      <ul class="rows">
-        <li><time>2026</time><div>석사학위논문 「초등 영어 읽기 수업에서 나타나는 읽기 조절 책임의 이양 과정」</div></li>
-        <li><time>2026</time><div>사회정서교육 프로그램 17차시 원고와 PPT 개발 <span class="org">교육부 사업</span></div></li>
-        <li><time>2026</time><div>과학관 연계 AI 수업 「기상예측 UNLOCK」 4차시 개발 <span class="org">국립중앙과학관</span></div></li>
-        <li><time>2026</time><div>T셀파 국어 6-1 서술형 평가문항 <span class="org">천재교육</span></div></li>
-        <li><time>2024</time><div>국어 평가문항 개발 <span class="org">폭스에듀</span></div></li>
-        <li><time>2024</time><div>수학 강의영상 100편 개발 <span class="org">충남에듀테크연구회</span></div></li>
-      </ul>
-    </section>
-
-    <section class="sec">
+<header class="desk">
+  <div class="flip" id="flip"><div class="inner">
+    <div class="face front"><div class="who"><p class="label" style="margin-top:0">초등교사</p><div class="name-row"><h1 class="name">한소연</h1><img class="sign" src="img/signature.png" alt="한소연 서명"></div><p class="role">대구사수초등학교 교사</p>
+      <ul class="contact"><li><a href="mailto:hsy1800@gmail.com">hsy1800@gmail.com</a></li><li><a href="https://blog.naver.com/hsy1800" target="_blank" rel="noopener">blog.naver.com/hsy1800</a></li></ul></div>
+      <img class="pic" src="img/profile.webp" alt="한소연 선생님"></div>
+    <div class="face back"><div class="say"><blockquote>“세상은 재미있는 곳이란다.<br>우리는 남들에게 이기거나 지려고 태어난 게 아니야.<br>내 몫만큼 즐겁게 살려고 온 것이지”</blockquote><cite>한상복, 『재미』</cite></div><div class="end"><img class="s" src="img/signature-light.png" alt="한소연"><img class="qr" src="img/qr.png" alt="이 명함으로 오는 QR 코드"></div></div>
+  </div></div>
+  <nav class="acts"><button type="button" id="turn">명함 뒤집기</button><a href="#apps">수업 웹앱</a><a href="#scenes">강의와 수업</a><a href="#ask">수업 고민</a><a href="#career">강의 이력</a></nav>
+</header>
+<main class="col">
+<section class="sec" id="apps">
       <h2>수업 웹앱</h2>
       <div class="apps">
         <figure class="app wide" style="margin:0">
@@ -231,8 +181,25 @@
         </figure>
       </div>
     </section>
-
-    <section class="sec">
+<section class="sec" id="scenes"><h2>강의와 수업</h2><div class="shots"><img src="img/lecture-ebse.jpg" alt="AI 디지털 활용 영어수업 직무연수에서 강의하는 모습"><img src="img/class-tablet.jpg" alt="태블릿으로 영어책을 읽는 학생의 뒷모습"><img src="img/class-read.jpg" alt="원어민 음성을 들으며 학습지를 쓰는 학생의 뒷모습"><img src="img/class-scan.jpg" alt="태블릿으로 교실 물건을 비추는 손"></div></section>
+<section class="sec" id="ask"><h2>수업 고민 나누기</h2><ul class="ask"><li>영어 문장이 짧아도 깊이 탐구할 수 있을까?<span>한글로 생각하고 영어로 다듬기</span></li><li>내용과 표현, 무엇부터 고쳐 줄까?<span>뜻 먼저 나누고 표현 다시 배우기</span></li><li>읽기 수준이 달라도 어떻게 함께 배울까?<span>같은 질문으로 다른 책 읽기</span></li></ul><p>선생님 교실 이야기도 <a href="https://blog.naver.com/hsy1800" target="_blank" rel="noopener">블로그</a>나 메일로 나눠 주세요.</p></section>
+<section class="sec" id="career">
+      <h2>강의</h2>
+      <ul class="rows">
+        <li><time>2026</time><div>1급 정교사 자격연수 「행복한 학급을 위한 마음 항해일지」 강사 <span class="org">대구연수원</span></div></li>
+        <li><time>2026</time><div>빅테크와 함께하는 AI·디지털 활용 영어수업 직무연수 강사 <span class="org">대구광역시교육청</span></div></li>
+        <li><time>2026</time><div>다문화교육 전문가 양성(심화과정) 직무연수 강사 <span class="org">대구광역시교육청</span></div></li>
+        <li><time>2026</time><div>새 학기 학급경영 연수 강사 <span class="org">대구연수원, 대구동평초</span></div></li>
+        <li><time>2026</time><div>천재 T셀파 수업 혁신 연구대회 수상자 릴레이 특강 강사 <span class="org">천재교육</span></div></li>
+        <li><time>2026</time><div>디지털새싹 캠프 교내 운영과 강사 2회, 1~6학년 42명 <span class="org">한국과학창의재단</span></div></li>
+        <li><time>2025~2026</time><div>온샘배움터 정착 연수 강사 다수 <span class="org">대구미래교육연구원</span></div></li>
+        <li><time>2025~2026</time><div>온샘화상 영어 말하기 수업 운영교사, 3개 과정 <span class="org">대구미래교육연구원</span></div></li>
+        <li><time>2025~2026</time><div>초등 찾아가는 SW·AI 교육 역량강화 연수 강사 다수 <span class="org">대구광역시교육청</span></div></li>
+        <li><time>2025</time><div>학부모 AI 디지털교과서 이해 교육 강사, 학부모 38명 <span class="org">대구삼영초</span></div></li>
+        <li><time>2024~2025</time><div>찾아가는 학교 컨설팅 코디네이터와 강사 <span class="org">한국과학창의재단</span></div></li>
+      </ul>
+    </section>
+<section class="sec">
       <h2>강의 주제</h2>
       <ul class="plain">
         <li>온샘배움터와 웨일 클래스로 여는 블렌디드 수업</li>
@@ -243,13 +210,67 @@
         <li>학부모를 위한 AI 디지털교과서 이해</li>
       </ul>
     </section>
-  </div>
-</main>
 
+<div class="two"><section class="sec">
+      <h2>현직</h2>
+      <ul class="plain">
+        <li>대구사수초등학교 교사, 6학년 담임</li>
+        <li>EBS 영어교육방송 활용교사 13기</li>
+        <li>대구창의융합교육원 해설지원단 AI·SW 영역</li>
+        <li>대구 초등 마음교육 연구회(사회정서교육 교사 연구회) 총무</li>
+      </ul>
+    </section><section class="sec">
+      <h2>수상</h2>
+      <ul class="rows">
+        <li><time>2026</time><div>2026년 EBSe·AI 펭톡 활용·확산 공모전 대상 <span class="org">한국교육방송공사</span></div></li>
+        <li><time>2025</time><div>2025 AI 펭톡 활용수업 우수사례 공모전 최우수상 <span class="org">한국교육방송공사 사장</span></div></li>
+        <li><time>2025</time><div>2025 천재 T셀파 수업 혁신 연구대회 우수상 <span class="org">천재교육</span></div></li>
+        <li><time>2023</time><div>교육장 표창, 환경교육 유공 <span class="org">충청남도보령교육지원청</span></div></li>
+      </ul>
+    </section></div>
+<section class="sec">
+      <h2>경력</h2>
+      <ul class="rows">
+        <li><time>2026</time><div>스쿨포유 원격수업 콘텐츠 강의교사, 영어 <span class="org">한국교육개발원</span></div></li>
+        <li><time>2026</time><div>과학관 AI 교육 교사연구회 연구자 <span class="org">국립중앙과학관</span></div></li>
+        <li><time>2026</time><div>이주배경학생 통합지원 챗봇 개발 협의회 위원 <span class="org">대구광역시교육청</span></div></li>
+        <li><time>2026</time><div>초등 사회정서교육 검토위원 <span class="org">한국교육개발원</span></div></li>
+        <li><time>2025</time><div>대구e-스터디 미래형 과정 TF <span class="org">대구미래교육연구원</span></div></li>
+        <li><time>2025~</time><div>대구사수초등학교 교사</div></li>
+        <li><time>2024</time><div>스쿨포유 원격수업 콘텐츠 강의교사, 과학 <span class="org">한국교육개발원</span></div></li>
+        <li><time>2023~2026</time><div>EBS 영어교육방송 활용교사 10~13기 <span class="org">한국교육방송공사</span></div></li>
+        <li><time>2022~2025</time><div>충청남도 초등교사, 보령대남초 등</div></li>
+      </ul>
+    </section>
+<div class="two"><section class="sec">
+      <h2>자격과 연수</h2>
+      <ul class="rows">
+        <li><time>2026</time><div>Google 공인 트레이너 <span class="org">Google for Education</span></div></li>
+        <li><time>2024</time><div>교실혁명 선도교사 양성 연수 이수 <span class="org">한국교육학술정보원</span></div></li>
+      </ul>
+    </section><section class="sec">
+      <h2>학력</h2>
+      <ul class="plain">
+        <li>대구교육대학교 교육대학원 석사과정</li>
+        <li>대구교육대학교 초등교육과 졸업</li>
+      </ul>
+    </section></div>
+<section class="sec">
+      <h2>연구와 집필</h2>
+      <ul class="rows">
+        <li><time>2026</time><div>석사학위논문 「초등 영어 읽기 수업에서 나타나는 읽기 조절 책임의 이양 과정」</div></li>
+        <li><time>2026</time><div>사회정서교육 프로그램 17차시 원고와 PPT 개발 <span class="org">교육부 사업</span></div></li>
+        <li><time>2026</time><div>과학관 연계 AI 수업 「기상예측 UNLOCK」 4차시 개발 <span class="org">국립중앙과학관</span></div></li>
+        <li><time>2026</time><div>T셀파 국어 6-1 서술형 평가문항 <span class="org">천재교육</span></div></li>
+        <li><time>2024</time><div>국어 평가문항 개발 <span class="org">폭스에듀</span></div></li>
+        <li><time>2024</time><div>수학 강의영상 100편 개발 <span class="org">충남에듀테크연구회</span></div></li>
+      </ul>
+    </section>
+</main>
 <footer>
   <span>© 2026 한소연</span>
-  <span>2026. 11. 고침</span>
+  <span>2026. 12. 고침</span>
 </footer>
-
+<script>{const f=document.getElementById('flip'),b=document.getElementById('turn');b.addEventListener('click',()=>{b.textContent=f.classList.toggle('on')?'앞면 보기':'명함 뒤집기'})}</script>
 </body>
 </html>
