@@ -96,6 +96,7 @@
   .front .contact a { color: var(--ink); text-decoration: none; }
   .front .contact a:hover { text-decoration: underline; }
   .front .pic { width: 100%; height: 100%; object-fit: cover; object-position: center 8%; }
+  .front .pic.art { object-fit: contain; object-position: center; background: #FCEFDB; }
   .back { position: absolute; inset: 0; transform: rotateY(180deg); background: #8B5E3C; color: #FBF5EC; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 0 4%; padding: 7% 7% 6% 8%; }
   .back .say { align-self: center; } .back blockquote { margin: 0; font-family: "KyoboHandwriting2020A", cursive; font-size: clamp(20px, 3.15vw, 33px); line-height: 1.6; } .back cite { display: block; margin-top: 16px; font-style: normal; font-size: 15px; color: #F1DFC9; }
   .back .end { display: grid; justify-items: end; align-content: end; gap: 16px; } .back .s { width: clamp(84px, 11vw, 124px); } .back .qr { width: clamp(84px, 12.5vw, 128px); border-radius: 6px; }
@@ -118,7 +119,7 @@
   .note { margin: 10px auto 72px; } footer { max-width: 940px; padding-left: 20px; padding-right: 20px; }
   @media (max-width: 640px) {
     .face { aspect-ratio: 5 / 8; } .front { grid-template-columns: 1fr; grid-template-rows: 56% 1fr; }
-    .front .pic { order: -1; object-position: center 4%; } .front .who { padding: 6% 8% 8%; } .front .name { font-size: 50px; } .front .sign { width: 84px; } .front .role { margin-top: 6px; }
+    .front .pic { order: -1; object-position: center 4%; } .front .pic.art { object-position: center; } .front .who { padding: 6% 8% 8%; } .front .name { font-size: 50px; } .front .sign { width: 84px; } .front .role { margin-top: 6px; }
     .back { grid-template-columns: 1fr; grid-template-rows: 1fr auto; padding: 12% 9% 8%; gap: 0; } .back .say { align-self: center; } .back blockquote { font-size: 22px; line-height: 1.7; } .back .end { grid-template-columns: 1fr auto; justify-items: start; align-items: end; width: 100%; } .back .s { width: 110px; } .back .qr { width: 92px; }
     .shots { grid-template-columns: 1fr 1fr; grid-auto-rows: 150px; } .shots img:first-child { grid-row: auto; grid-column: span 2; height: 230px; } .shots { grid-auto-rows: auto; } .shots img { height: 150px; }
     .two { grid-template-columns: 1fr; }
@@ -131,7 +132,7 @@
   <div class="flip" id="flip"><div class="inner">
     <div class="face front"><div class="who"><p class="label" style="margin-top:0">초등교사</p><div class="name-row"><h1 class="name">한소연</h1><img class="sign" src="img/signature.png" alt="한소연 서명"></div><p class="role">대구사수초등학교 교사</p>
       <ul class="contact"><li><a href="mailto:hsy1800@gmail.com">hsy1800@gmail.com</a></li><li><a href="https://blog.naver.com/hsy1800" target="_blank" rel="noopener">blog.naver.com/hsy1800</a></li></ul></div>
-      <img class="pic" src="img/profile.webp" alt="한소연 선생님"></div>
+      <img class="pic art" src="img/drawing-sun-daisy.webp" alt="해와 데이지 그림"></div>
     <div class="face back"><div class="say"><blockquote>“세상은 재미있는 곳이란다.<br>우리는 남들에게 이기거나 지려고 태어난 게 아니야.<br>내 몫만큼 즐겁게 살려고 온 것이지”</blockquote><cite>한상복, 『재미』</cite></div><div class="end"><img class="s" src="img/signature-light.png" alt="한소연"><img class="qr" src="img/qr.png" alt="이 명함으로 오는 QR 코드"></div></div>
   </div></div>
   <nav class="acts"><button type="button" id="turn">명함 뒤집기</button><a href="#apps">수업 웹앱</a><a href="#scenes">강의와 수업</a><a href="#ask">수업 고민</a><a href="#career">강의 이력</a></nav>
