@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>챗! 열세 살은 고쳐 쓰는 중</title>
+<meta name="claude:search" content="학급 문집 작가와의 만남에 온 독자가 휴대폰이나 태블릿으로 보는 화면. 책가도 서가에서 책을 눌러 작품 제목과 작가를 보고, 물어볼 질문을 뽑고, 작가에게 하고 싶은 말을 쓰러 간다. 원고지에 문장을 고쳐 써 볼 수도 있다. 북토크 독자용 화면.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Jua&display=swap">
+<style>
+/* 책가도 서가: 다홍 바탕, 청색 칸, 황토 선반. 나으리 22명의 책이 그림이 된다 */
+:root{color-scheme:light dark;--red:light-dark(#c6332a,#9c251e);--teal:light-dark(#143f52,#0f3040);--wood:#e8ad48;--wood2:#a9661b;--sun:#ffd34d;--ink:#2a1210;--paper:light-dark(#ffffff,#231412);--text:light-dark(#2a1210,#fbeee9);--line:light-dark(#e58f86,#7d3a33);--hand:'Gaegu','Jua',cursive;--round:'Jua','Malgun Gothic',sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--red);color:var(--text);font:clamp(18px,1.25vw,24px)/1.5 var(--round);overflow-x:clip;word-break:keep-all}
+h1,h2,p,ol,ul{margin:0;padding:0}h1,h2{font-family:var(--round);font-weight:400;line-height:1.08}
+h2{font-size:clamp(34px,3.6vw,64px)}
+button{font:inherit;min-height:48px;padding:.5em 1.15em;border:2.5px solid var(--ink);border-radius:999px;background:#fff;color:var(--ink);cursor:pointer}
+button.main{background:var(--sun)}button:disabled{opacity:.55;cursor:default}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+.band{padding:clamp(40px,5vw,88px) max(5vw,16px)}.in{max-width:1500px;margin:auto}.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+a.btn{display:inline-flex;align-items:center;min-height:52px;padding:.5em 1.15em;border:2.5px solid var(--ink);border-radius:999px;background:var(--sun);color:var(--ink);text-decoration:none}a.btn:focus-visible{outline:4px solid #fff;outline-offset:3px}
+</style>
+</head>
+<body>
+
+<style>
+.hero{display:grid;color:#fff}
+.say{padding:clamp(28px,4vw,72px) max(4vw,16px);display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,2vw,34px)}
+.say>p{font-size:clamp(20px,1.9vw,36px);line-height:1.35}
+h1{font-size:clamp(46px,11.5vw,96px);line-height:1.12;white-space:nowrap}
+.chat{display:inline-block;position:relative;background:#fff;color:#b3261e;border-radius:.28em;padding:.02em .3em .06em;margin-bottom:.22em;transform:rotate(-3deg)}
+.chat::after{content:"";position:absolute;left:.45em;bottom:-.24em;border:.16em solid transparent;border-top-color:#fff;border-left-color:#fff}
+.ins{display:inline-block;position:relative;font:700 1.2em/.8 var(--hand);line-height:.8;transform:translateY(-.2em) rotate(-5deg);margin:0 .1em 0 .04em;letter-spacing:-.12em}
+.ins svg{position:absolute;left:0;bottom:-.3em;width:100%;height:.3em;overflow:visible}
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);border:solid var(--wood);border-width:14px 12px 6px;box-shadow:inset 0 0 0 3px var(--wood2);background:var(--wood)}
+.cell{position:relative;display:flex;align-items:flex-end;justify-content:center;height:138px;padding:0;border:0;border-radius:0;border-bottom:12px solid var(--wood);background:linear-gradient(#0b2b3a,#1b5169 55%,#143f52);box-shadow:inset 0 -4px 0 var(--wood2)}
+.cell>svg{height:82%;width:84%;margin-bottom:3px}
+.bk{position:relative;display:block;width:68%;max-width:150px;height:84%;margin-bottom:3px;background:var(--c);border-radius:9px 7px 7px 9px;box-shadow:inset -7px 0 0 #0000001f,inset 3px 0 0 #ffffff66,7px 0 0 #0006;transition:transform .18s}
+.bk::after{content:"";position:absolute;right:13%;top:0;bottom:0;width:13%;margin-right:-13%;border-left:2px solid #fffc;background:repeating-linear-gradient(#0000 0 calc(20% - 2px),#fffc calc(20% - 2px) 20%)}
+.bk b{position:absolute;left:9%;top:6%;writing-mode:vertical-rl;text-orientation:upright;font:400 clamp(17px,1.55vw,31px)/1 var(--round);letter-spacing:.06em;background:#fffdf7;color:var(--ink);border:2px solid var(--ink);border-radius:.4em;padding:.32em .2em .26em}
+.bk em{position:absolute;left:max(42%,38px);top:5%;height:91%;max-width:44%;overflow:hidden;text-wrap:balance;letter-spacing:-.03em;writing-mode:vertical-lr;font:400 clamp(13px,1.08vw,22px)/1.22 var(--round);color:var(--ink);text-align:left}
+@media(max-width:559px){.shelf{border-width:12px 6px 6px}.cell{height:154px}.cell .bk{width:86%;height:88%}.cell .bk b{padding:.28em .1em .22em;left:7%}.cell .bk em{left:41%;font-size:13px;line-height:1.12}}
+.bk svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--ink);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.bk i{display:none;position:absolute;right:20%;bottom:6%;font:400 14px/1.05 var(--round);background:#c6332a;color:#fff;padding:4px 3px;border-radius:3px;writing-mode:vertical-rl;text-orientation:upright}
+.met .bk i{display:block}
+.cell:hover .bk,.on .bk{transform:translateY(-7px)}.on .bk{outline:5px solid var(--sun)}
+@media(min-width:560px){.bk{width:78%}.shelf{grid-template-columns:repeat(6,1fr)}.cell{height:clamp(140px,21vw,190px)}}
+@media(min-width:1000px){h1{font-size:clamp(50px,5.5vw,124px)}.hero{grid-template-columns:5fr 7fr;min-height:100vh}.shelf{grid-auto-rows:1fr;border-width:22px 0 8px 18px}.cell{height:auto;min-height:165px;border-bottom-width:16px}.bk{width:76%}}
+</style>
+<section class="hero">
+  <div class="say">
+    <p>작가와의 만남</p>
+    <h1 aria-label="챗! 열세 살은 고쳐 쓰는 중!"><span class="chat">챗!</span><br>열세 살은<br><span class="ins">고쳐<svg viewBox="0 0 100 24" preserveAspectRatio="none" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4C25 9 40 6 48 21 57 6 76 9 97 3" vector-effect="non-scaling-stroke"/></svg></span> 쓰는 중!</h1>
+    <p>작가 해동성국 나으리 22명</p>
+    <div class="row"><a class="btn main" href="https://padlet.com/happyteacher01/2026-vine8xvwe3gfpyfp" target="_blank" rel="noopener">하고 싶은 말 쓰기</a></div>
+  </div>
+  <div class="shelf" id="shelf"></div>
+</section>
+
+<style>
+.write{background:var(--paper)}
+.write .in,.ask .in{display:grid;gap:clamp(20px,2.4vw,40px)}
+.two{display:grid;gap:clamp(18px,2vw,36px)}
+.two label{display:block;margin-bottom:8px}
+textarea,.ask input{width:100%;font:inherit;font-size:clamp(20px,1.7vw,32px);line-height:1.45;color:var(--text);background:light-dark(#f3f7f9,#33201d);border:2px solid var(--text);border-radius:20px;padding:14px 18px;resize:vertical}
+#old{border-radius:22px 22px 22px 4px;text-decoration:line-through;text-decoration-color:#d8372c;text-decoration-thickness:3px}
+.page{display:grid;grid-template-columns:repeat(10,1fr);border:3px solid var(--line);border-radius:18px;overflow:hidden;padding:10px 0;gap:9px 0;background:var(--paper)}
+.page span{aspect-ratio:1;display:grid;place-items:center;border:solid var(--line);border-width:1.5px 0 1.5px 1.5px;font:700 clamp(27px,3.9vw,66px)/1 var(--hand)}
+@media(min-width:760px){.two{grid-template-columns:1fr 1fr}.page{grid-template-columns:repeat(20,1fr)}}
+</style>
+<section class="band write"><div class="in">
+  <h2>고쳐 쓰기 칠판</h2>
+  <div class="two">
+    <div><label for="old">챗의 문장</label><textarea id="old" rows="2">봄은 우리에게 새로운 희망을 선사합니다.</textarea></div>
+    <div><label for="mine">열세 살의 문장</label><textarea id="mine" rows="2" maxlength="80">봄에는 꽃보다 콧물이 먼저 왔다.</textarea></div>
+  </div>
+  <div class="page" id="page" aria-hidden="true"></div>
+  <div class="row"><button class="main" id="blank">새로 쓰기</button><button id="next">다른 예시</button><span id="tag">지금 문장은 예시</span></div>
+</div></section>
+
+<style>
+.ask{background:var(--teal);color:#fff}
+.ask ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:0 clamp(20px,3vw,56px)}
+.ask li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:64px;border-bottom:2px solid #ffffff40;font-size:clamp(20px,1.6vw,30px);overflow-wrap:anywhere}
+.ask li button{flex:none;min-height:44px;padding:0 .8em;font-size:16px}
+.ask form{display:flex;flex-wrap:wrap;gap:12px}.ask input{flex:1 1 260px;width:auto;background:#fff;color:var(--ink);border-color:var(--ink)}
+footer{color:#fff;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:28px max(5vw,16px)}
+</style>
+<section class="band ask"><div class="in">
+  <h2>독자 질문</h2>
+  <ul id="qs"></ul>
+</div></section>
+<footer><span>해동성국 나으리 22명 지음</span></footer>
+
+<style>
+dialog{width:100vw;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:clamp(16px,3vw,56px) max(4vw,16px);background:var(--teal);color:#fff;overflow:auto}
+dialog::backdrop{background:#0b2b3a}
+dialog[open]{display:grid;gap:clamp(18px,3vw,60px);align-content:center;justify-items:center}
+.sig{width:min(62vw,300px)}
+.sig .bk{width:100%;max-width:none;height:auto;aspect-ratio:3/4;margin:0 0 14px;box-shadow:inset -14px 0 0 #0000001f,inset 4px 0 0 #fff6,14px 14px 0 #0005}
+.sig .bk em{left:34%;top:6.5%;height:58%;max-width:50%;font-size:clamp(20px,2.1vw,40px)}
+.sig .bk b{font-size:clamp(34px,3.6vw,68px)}
+.sig .bk svg{stroke-width:5;touch-action:none;cursor:crosshair;z-index:1}
+.sig .row{justify-content:space-between}
+.talk{width:100%;display:grid;gap:clamp(16px,2.2vw,36px);align-content:center}
+.talk h2{font-size:clamp(40px,4.7vw,92px)}
+#ti{font-size:clamp(27px,3.1vw,60px);line-height:1.2;color:var(--sun);margin-top:.25em}
+.talk ol{list-style:none;display:flex;flex-wrap:wrap;gap:8px 10px;font-size:clamp(17px,1.35vw,26px)}
+.talk ol li:not(:last-child)::after{content:"";display:inline-block;width:.5em;height:.5em;margin:0 0 .1em .5em;border:solid var(--sun);border-width:3px 3px 0 0;transform:rotate(45deg)}
+.card{background:#fff;color:var(--ink);border-radius:32px;padding:clamp(20px,2.6vw,48px);display:grid;gap:18px;justify-items:start}
+.card p{font:400 clamp(32px,3.7vw,74px)/1.2 var(--round);min-height:1.2em;overflow-wrap:anywhere}
+@media(min-width:800px){dialog[open]{grid-template-columns:auto 1fr;align-items:center}.sig{width:min(30vw,58vh,520px)}}
+</style>
+<dialog id="stage" aria-labelledby="who">
+  <div class="sig">
+    <div class="bk" id="big"><b id="slip"></b><em id="bigti"></em></div>
+  </div>
+  <div class="talk">
+    <div><h2 id="who"></h2><p id="ti"></p></div>
+    <div class="card"><p id="q" aria-live="polite"></p><button id="draw">다른 질문 뽑기</button></div>
+    <div class="row"><a class="btn" href="https://padlet.com/happyteacher01/2026-vine8xvwe3gfpyfp" target="_blank" rel="noopener">하고 싶은 말 쓰기</a><button id="close">서가로</button></div>
+  </div>
+</dialog>
+<script>
+{
+const $=i=>document.getElementById(i);
+const A=['나경','인서','소연','지원','가은','수빈','루미','지안','효주','연재','채은','동일','동후','성일','도현','효찬','강민','민호','은율','동현','재혁','서준'];
+const T=['2019년부터 우리 집 피아노','슬랑이 수사 일지','형광펜의 자리','고래섬 그네 위에서','침대 밑 우주','이사 가는 날의 라디오','한숨 번역기','지워지는 형광펜','빨강, 파랑, 검정','태권도 시범 전날','네임펜으로 쓴 안녕','2040년의 투수가 보낸 편지','손가락이 스무 개가 된 아침','육두품 아이','공룡','팀 차이','형은 버릴 수 없다','옷장 속 곰 인형','끝이라고 썼는데','돼지저금통 100만 원 작전','디지털 디톡스 7일','선풍기 히어로'];
+const C=['#f4bd33','#7cc3b0','#f3aaa0','#f7f1e6','#8fc7de','#ee7d3b'], col=i=>C[(i+(i/6|0)*2)%6];
+const Q=['가장 많이 고친 곳은?','챗이 쓴 문장 중 지운 문장은?','끝까지 지킨 내 문장은?','진짜 있었던 일은 어디까지?','주인공과 나의 닮은 점은?','제목을 지은 까닭은?','글이 막혔을 때 한 일은?','챗보다 내가 잘 쓴 문장은?','다시 쓴다면 바꿀 결말은?','가장 먼저 읽어 준 사람은?','다음에 쓰고 싶은 이야기는?','열네 살의 나에게 남길 한 줄은?'];
+const E=[['봄은 우리에게 새로운 희망을 선사합니다.','봄에는 꽃보다 콧물이 먼저 왔다.'],['소중한 친구와 잊지 못할 추억을 쌓았습니다.','싸우고 나서 떡볶이를 먹었다. 그날이 제일 웃겼다.'],['긴장되었지만 최선을 다해 발표했습니다.','손에 땀이 나서 종이가 자꾸 미끄러졌다.']];
+
+/* 서가 */
+const gat=`<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M34 74q-6 26 4 42M86 74q6 26-4 42" fill="none" stroke="#ffd34d" stroke-width="4" stroke-dasharray="1 8" stroke-linecap="round"/><ellipse cx="60" cy="72" rx="57" ry="15" fill="#120a09"/><ellipse cx="60" cy="69" rx="57" ry="14" fill="#33211e"/><path d="M37 68 41 22q19-8 38 0l4 46q-23 9-46 0z" fill="#1d1110"/><path d="M41 22q19-8 38 0-19 8-38 0z" fill="#4b322d"/><path d="M44 27l-3 38q4 2 8 3l2-39z" fill="#5c413b"/><path d="M37.500 60q22 9 45 0l.5 8q-23 9-46 0z" fill="#c6332a"/></svg>`;
+const pot=`<svg viewBox="0 0 120 120" aria-hidden="true"><g stroke-linecap="round" stroke-width="6"><path d="M48 70 34 22" stroke="#e8ad48"/><path d="M60 70V16" stroke="#c6332a"/><path d="M72 70 88 26" stroke="#7cc3b0"/></g><path d="M27 24q-1-14 4-21 9 8 9 17z" fill="#f7f1e6"/><path d="M54 17q0-10 6-16 6 6 6 16z" fill="#1d1110"/><path d="M83 26q3-12 13-18 3 12-4 21z" fill="#f7f1e6"/><path d="M34 62h52l-4 56H38z" fill="#f4f8fb"/><path d="M72 62h14l-4 56H70z" fill="#c4d8e4"/><ellipse cx="60" cy="62" rx="26" ry="6" fill="#8fb3c6"/><path d="M42 98q8-22 18-10 9-14 16 6M50 82q4-6 9 0" fill="none" stroke="#2a62a0" stroke-width="4" stroke-linecap="round"/></svg>`;
+const cell=(n,i)=>`<button class="cell" data-i="${i}" aria-label="${n} 나으리, ${T[i]}"><span class="bk" style="--c:${col(i)}"><b>${n}</b><em>${T[i]}</em></span></button>`;
+const cells=A.map(cell);cells.splice(4,0,`<div class="cell">${gat}</div>`);cells.splice(19,0,`<div class="cell">${pot}</div>`);
+$('shelf').innerHTML=cells.join('');
+let bag=[];
+function draw(){if(!bag.length)bag=[...Q].sort(()=>Math.random()-.5);$('q').textContent=bag.pop()}
+function show(i){$('big').style.setProperty('--c',col(i));$('slip').textContent=A[i];$('who').textContent=A[i]+' 나으리';$('ti').textContent=$('bigti').textContent=T[i];draw();$('stage').showModal()}
+$('draw').onclick=draw;
+$('close').onclick=()=>$('stage').close();
+$('shelf').onclick=e=>{const b=e.target.closest('[data-i]');if(b)show(+b.dataset.i)};
+
+/* 고쳐 쓰기 칠판 */
+let ex=0;
+function sheet(){
+  const t=[...$('mine').value.replace(/\n/g,' ')],w=20,n=Math.max(2,Math.ceil((t.length+1)/w))*w;
+  $('page').replaceChildren(...Array.from({length:n},(_,i)=>{const s=document.createElement('span');s.textContent=t[i-1]||'';return s}));
+  $('tag').hidden=!E.some(([a,b])=>a===$('old').value&&b===$('mine').value);
+}
+$('old').oninput=$('mine').oninput=sheet;
+$('next').onclick=()=>{ex=(ex+1)%E.length;[$('old').value,$('mine').value]=E[ex];sheet()};
+$('blank').onclick=()=>{$('old').value=$('mine').value='';sheet();$('old').focus()};
+
+/* 독자 질문 */
+$('qs').replaceChildren(...Q.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
+sheet();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
