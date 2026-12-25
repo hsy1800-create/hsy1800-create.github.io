@@ -66,7 +66,7 @@ main{padding-block:26px 80px}
 <div class="sun" id="gatebox"><section id="gate"><h1>교무수첩</h1><p id="gmsg" role="status">여는 중</p><div id="gbody"></div></section></div>
 <div id="app" hidden>
 <header class="top"><div class="in">
-  <div class="bar"><h1 id="ttl">교무수첩</h1><nav class="tabs" id="tabs" aria-label="화면 고르기"><a href="#today">오늘</a><a href="#log">학급일지</a><a href="#work">업무</a><a href="#talks">연수와 실적</a><a href="#apps">웹앱</a><a href="#tips">꿀팁</a><a href="#find">찾기</a></nav></div>
+  <div class="bar"><h1 id="ttl">교무수첩</h1><nav class="tabs" id="tabs" aria-label="화면 고르기"><a href="#today">오늘</a><a href="#log">학급일지</a><a href="#work">업무</a><a href="#talks">연수와 실적</a><a href="#apps">웹앱</a><a href="#tips">글 모음</a><a href="#find">찾기</a></nav></div>
   <div id="band"><div class="day"><div><b id="bigday">오늘</b><p id="dayline">시간표 불러오는 중</p><p class="gs" id="gstat"></p></div><div class="row"><button class="b" id="gload" type="button">시간표, 메일 새로 불러오기</button><button class="b" id="weekbtn" type="button" aria-pressed="false">주간 시간표</button><a class="b k" href="#log" id="golog" style="display:grid;place-items:center;text-decoration:none">오늘 일지 쓰기</a></div></div><div id="tt"></div></div>
 </div></header>
 <main class="in">
@@ -157,6 +157,7 @@ dialog{border:0;border-radius:16px;padding:22px;background:var(--bg);color:var(-
 <style>
 #applist{columns:2;column-gap:44px}.ag{break-inside:avoid;margin-bottom:34px}.ag h2{margin-bottom:8px}
 .ap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}.ap p:first-child{font-weight:650;line-height:1.4}.ap .m{line-height:1.45}
+#piece{background:var(--soft);border-radius:14px;padding:18px 20px 20px;margin-bottom:18px}#piece blockquote{margin:6px 0 8px;font-size:21px;line-height:1.65;font-weight:600;white-space:pre-line}#piece .row{margin-top:12px}.wide{grid-column:1/-1}#tform label[hidden]{display:none!important}
 .tp{padding:16px 0 8px;border-top:1px solid var(--line)}.tp .x1{white-space:pre-line;max-width:46em;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:6;overflow:hidden}.tp .x1.o{display:block}.tp mark{background:var(--sun);color:var(--on-sun);border-radius:3px;padding:0 2px}
 .lk{display:inline-grid;place-items:center;text-decoration:none}.lk:hover{border-color:var(--ink)}
 @media(max-width:860px){#applist{columns:1}}@media(max-width:560px){.ap{grid-template-columns:minmax(0,1fr)}}
@@ -167,13 +168,20 @@ dialog{border:0;border-radius:16px;padding:22px;background:var(--bg);color:var(-
   <div id="applist"></div>
 </section>
 <section id="v-tips" hidden>
-  <input id="tq" type="search" placeholder="꿀팁에서 찾기 (예: 멜론, 컴활)" aria-label="꿀팁에서 찾기" style="min-height:56px;font-size:20px">
-  <div class="kinds" id="tcats"></div><div class="hd"><p class="m" id="tcnt" role="status"></p><button class="b s" type="button" id="tord">오래된 순으로 보기</button></div>
+  <div id="piece" hidden><p class="m">오늘 꺼내 본 조각</p><blockquote id="pt"></blockquote><p class="m" id="pm"></p><div class="row"><button class="b" type="button" id="pn">다른 조각 꺼내기</button><button class="b s" type="button" id="pc">글 복사</button></div></div>
+  <input id="tq" type="search" placeholder="모아 둔 글에서 찾기 (예: 용기, 멜론)" aria-label="모아 둔 글에서 찾기" style="min-height:56px;font-size:20px">
+  <div class="kinds" id="tcats"></div><div class="hd"><p class="m" id="tcnt" role="status"></p><div class="row"><button class="b s" type="button" id="tord">오래된 순으로 보기</button><button class="b k" type="button" id="tadd" aria-expanded="false">글 추가</button></div></div>
+  <form class="fm" id="tform" hidden>
+    <label class="m wide">사진에서 글 가져오기 (선택)<input type="file" id="tf-p" accept="image/*"></label><p class="m wide" id="tf-s" role="status" hidden></p>
+    <label class="m wide">글 (첫 줄이 제목)<textarea id="tf-t" rows="8"></textarea></label>
+    <label class="m">종류<select id="tf-c"></select></label><label class="m" id="tf-nl" hidden>새 종류 이름<input id="tf-n" maxlength="14"></label><label class="m">누구의 말 (선택)<input id="tf-w" placeholder="책 제목, 사람 이름"></label>
+    <label class="m" id="tf-kl" style="display:flex;gap:8px;align-items:center;align-self:end;min-height:44px" hidden><input type="checkbox" class="ck" id="tf-k" checked>사진도 함께 보관</label>
+    <button class="b k" id="tf-b" style="align-self:end">저장</button></form>
   <ul id="tlist"></ul><button class="b" type="button" id="tmore" style="width:100%;margin-top:14px" hidden>더 보기</button>
 </section>
 
 <section id="v-find" hidden>
-  <div class="row" style="margin-bottom:12px"><input class="grow" id="q" type="search" placeholder="파일, 공문, 연수, 일지, 웹앱, 꿀팁에서 찾기" aria-label="찾을 말" style="min-height:56px;font-size:20px"></div>
+  <div class="row" style="margin-bottom:12px"><input class="grow" id="q" type="search" placeholder="파일, 공문, 연수, 일지, 웹앱, 모은 글에서 찾기" aria-label="찾을 말" style="min-height:56px;font-size:20px"></div>
   <div class="kinds" id="fk"></div><p class="m" id="fn"></p><ul id="fl"></ul>
 </section>
 <div class="foot row"><span class="m" id="who"></span><button class="b s" type="button" id="backup">백업 내려받기</button><button class="b s" type="button" id="logout">로그아웃</button></div>
@@ -327,16 +335,37 @@ const paintApps=()=>{const L=vals('apps').sort((a,b)=>a.order-b.order);put($('ap
 paint.apps=paintApps;
 $('appedit').onclick=()=>{aed=!aed;$('appedit').textContent=aed?'다 고침':'고치기';$('appedit').setAttribute('aria-pressed',aed);$('appform').hidden=!aed;paintApps()};
 $('appform').onsubmit=async e=>{e.preventDefault();const n=$('ap-n').value.trim();let u=$('ap-u').value.trim();if(u&&!/^https?:/.test(u))u='https://'+u;u=u.replace(/^http:/,'https:');if(!n||!link(u)){toast('이름과 주소 적기');return}if(await save('apps/'+nid(),{g:$('ap-g').value,name:n,note:$('ap-m').value.trim(),links:[{t:$('ap-t').value.trim()||'열기',u}],order:Date.now()})){for(const i of['ap-n','ap-m','ap-u'])$(i).value='';toast('웹앱 추가 완료')}};
-let TIPS=null;const loadTips=async()=>{if(TIPS||!db)return;TIPS=[];try{const x=await db.collection('tips').get();const L=x.docs.slice().sort((a,b)=>a.id<b.id?-1:1).flatMap(d=>JSON.parse(d.data().json));TIPS=L.map(t=>{const i=t.t.indexOf('\n'),a=i<0?t.t:t.t.slice(0,i);return{n:a.length>60?a.slice(0,60)+'…':a,t:'꿀팁',d:t.d,s:t.t+' '+t.c,c:t.c,tip:t.t,p:t.p||[],h:a.length<=60&&i>=0?a:''}});if(view==='find')paintFind();if(view==='tips')paintTips()}catch(e){TIPS=null;toast('꿀팁을 불러오지 못함')}};
-const TC=['요리 살림 생활','건강 운동','뷰티 패션','돈 부동산 재테크','맛집 여행','연애 결혼','결혼 준비','육아 자녀','마음 인생 글귀','공부 시간관리 자격증','일 직장 취업','학교 수업 업무','영어','디지털 AI 문서','책 추천과 책 속 글','세상 이야기 문화','책 사진 글자'];
-let tc='',told=false,tn=30;const tw=()=>$('tq').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+const tipOf=t=>{const i=t.t.indexOf('\n'),a=i<0?t.t:t.t.slice(0,i);return{n:a.length>60?a.slice(0,60)+'…':a,t:'모은 글',d:t.d,s:[t.t,t.c,t.w].join(' '),own:t.own,at:t.at||0,c:t.c,w:t.w||'',th:t.th||'',tip:t.t,p:t.p||[],h:!t.w&&a.length<=60&&i>=0&&t.t.length>90?a:''}};
+let TIPS=null;const loadTips=async()=>{if(TIPS||!db)return;TIPS=[];try{const x=await db.collection('tips').get();const L=x.docs.slice().sort((a,b)=>a.id<b.id?-1:1).flatMap(d=>{const v=d.data();return v.json?JSON.parse(v.json):[{...v,own:d.id}]}).sort((a,b)=>a.d===b.d?(b.at||0)-(a.at||0):a.d<b.d?1:-1);TIPS=L.map(tipOf);if(view==='find')paintFind();if(view==='tips')paintTips()}catch(e){TIPS=null;$('tcnt').textContent='글을 불러오지 못함. 새로 고침 하기'}};
+const TC=['마음 인생 글귀','책 추천과 책 속 글','요리 살림 생활','건강 운동','뷰티 패션','돈 부동산 재테크','맛집 여행','연애 결혼','결혼 준비','육아 자녀','공부 시간관리 자격증','일 직장 취업','학교 수업 업무','영어','디지털 AI 문서','세상 이야기 문화','책 사진 글자'];
+const kinds=()=>{const by={};for(const x of TIPS||[])if(!TC.includes(x.c))by[x.c]=(by[x.c]||0)+1;return[...Object.keys(by).sort((a,b)=>by[b]-by[a]),...TC]};
+let tc='',told=false,tn=30,tall=false;const tw=()=>$('tq').value.trim().toLowerCase().split(/\s+/).filter(Boolean),small=()=>innerWidth<=700;
 const hi=(s,ws)=>{if(!ws.length)return s;const o=[],low=s.toLowerCase();let p=0;while(p<s.length){let b=-1,w='';for(const x of ws){const k=low.indexOf(x,p);if(k>=0&&(b<0||k<b)){b=k;w=x}}if(b<0)break;o.push(s.slice(p,b),h('mark',{},s.slice(b,b+w.length)));p=b+w.length}o.push(s.slice(p));return o};
-const paintTips=()=>{if(!TIPS){loadTips();return}if(!TIPS.length){$('tcnt').textContent='불러오는 중';return}const ws=tw(),M=TIPS.filter(x=>ws.every(w=>x.s.toLowerCase().includes(w))),by={};for(const x of M)by[x.c]=(by[x.c]||0)+1;const K=[...TC,...Object.keys(by).filter(k=>!TC.includes(k))].filter(k=>by[k]||k===tc);
-  put($('tcats'),['',...K].map(k=>h('button',{class:'pick',type:'button','aria-pressed':k===tc,onclick:()=>{tc=k;tn=30;paintTips()}},k||'전체',' ',k?by[k]||0:M.length)));
+/* 오늘 꺼내 본 조각: 직접 담은 글에서 날마다 하나 */
+let pk=null;const pool=()=>(TIPS||[]).filter(x=>x.own&&x.tip.length<=400&&(!tc||x.c===tc));
+const paintPiece=()=>{const L=pool();$('piece').hidden=!L.length||!!tw().length;if(!L.length)return;if(!L.includes(pk)){let n=0;for(const c of today())n=(n*31+c.charCodeAt())>>>0;pk=L[n%L.length]}$('pt').textContent=pk.tip;$('pm').textContent=[pk.w,pk.c,sh(pk.d)+' 담음'].filter(Boolean).join(', ');$('pn').hidden=L.length<2};
+$('pn').onclick=()=>{const L=pool().filter(x=>x!==pk);pk=L[Math.floor(Math.random()*L.length)];paintPiece()};$('pc').onclick=()=>copy(pk.tip+(pk.w?'\n'+pk.w:''),'글 복사 완료');
+const photo=async x=>{const m=h('img',{src:x.th,alt:'함께 담은 사진',style:'width:100%;border-radius:10px;display:block'}),d=h('dialog',{},m,h('button',{class:'b k',type:'button',style:'margin-top:12px',onclick:()=>d.close()},'닫기'));d.addEventListener('close',()=>d.remove());document.body.append(d);d.showModal();try{const s=await db.doc('tipimgs/'+x.own).get();if(s.exists)m.src=s.data().data}catch(e){}};
+const dropTip=async x=>{await del('tips/'+x.own);if(x.th)await del('tipimgs/'+x.own);TIPS=TIPS.filter(y=>y!==x);if(pk===x)pk=null;paintTips()};
+const paintTips=()=>{if(!TIPS){loadTips();return}if(!TIPS.length){$('tcnt').textContent='불러오는 중';return}paintPiece();const ws=tw(),M=TIPS.filter(x=>ws.every(w=>x.s.toLowerCase().includes(w))),by={};for(const x of M)by[x.c]=(by[x.c]||0)+1;const K=kinds().filter(k=>by[k]||k===tc),cut=small()&&!tall&&K.length>9,S=cut?[...new Set([...K.slice(0,8),...(tc?[tc]:[])])]:K;
+  put($('tcats'),['',...S].map(k=>h('button',{class:'pick',type:'button','aria-pressed':k===tc,onclick:()=>{tc=k;tn=30;pk=null;paintTips()}},k||'전체',' ',k?by[k]||0:M.length)),small()&&K.length>9&&h('button',{class:'pick',type:'button',style:'background:none;border-color:var(--line)','aria-expanded':!cut,onclick:()=>{tall=!tall;paintTips()}},cut?`종류 ${K.length-S.length}개 더 보기`:'종류 접기'));
   let L=M.filter(x=>!tc||x.c===tc);if(told)L=L.slice().reverse();$('tcnt').textContent=L.length?`${L.length}개`:'찾은 글 없음. 다른 낱말이나 종류 고르기';$('tord').textContent=told?'최근 순으로 보기':'오래된 순으로 보기';
-  put($('tlist'),L.slice(0,tn).map(x=>{const b=h('div',{class:'x1'},x.h?[h('b',{},hi(x.h,ws)),'\n',hi(x.tip.slice(x.h.length+1),ws)]:hi(x.tip,ws)),more=h('button',{class:'b s',type:'button',onclick:()=>{const o=b.classList.toggle('o');more.textContent=o?'접기':'모두 보기'}},'모두 보기');return h('li',{class:'tp'},h('p',{class:'m'},sh(x.d)+' '+x.c),b,h('div',{class:'row',style:'margin-top:8px'},x.tip.length>180||x.tip.split('\n').length>5?more:null,h('button',{class:'b s',type:'button',onclick:()=>copy(x.tip,'글 복사 완료')},'글 복사'),x.p.map((id,i)=>h('a',{class:'b s lk',href:'https://photos.google.com/photo/'+encodeURIComponent(id),target:'_blank',rel:'noopener'},'원본 사진'+(x.p.length>1?' '+(i+1):'')))))}));
+  put($('tlist'),L.slice(0,tn).map(x=>{const b=h('div',{class:'x1'},x.h?[h('b',{},hi(x.h,ws)),'\n',hi(x.tip.slice(x.h.length+1),ws)]:hi(x.tip,ws)),more=h('button',{class:'b s',type:'button',onclick:()=>{const o=b.classList.toggle('o');more.textContent=o?'접기':'모두 보기'}},'모두 보기');
+    return h('li',{class:'tp'},h('p',{class:'m'},[sh(x.d),x.c].join(' ')),b,x.w&&h('p',{class:'m'},hi(x.w,ws)),x.th&&h('button',{type:'button','aria-label':'함께 담은 사진 크게 보기',style:'border:0;background:none;padding:8px 0 0;display:block',onclick:()=>photo(x)},h('img',{src:x.th,alt:'',style:'height:110px;border-radius:8px;display:block'})),
+      h('div',{class:'row',style:'margin-top:8px'},x.tip.length>180||x.tip.split('\n').length>5?more:null,h('button',{class:'b s',type:'button',onclick:()=>copy(x.tip+(x.w?'\n'+x.w:''),'글 복사 완료')},'글 복사'),x.p.map((id,i)=>h('a',{class:'b s lk',href:'https://photos.google.com/photo/'+encodeURIComponent(id),target:'_blank',rel:'noopener'},'원본 사진'+(x.p.length>1?' '+(i+1):''))),x.own&&h('button',{class:'b s',type:'button',onclick:()=>ask(`글 지우기: ${x.n}`,()=>dropTip(x))},'지우기')))}));
   $('tmore').hidden=L.length<=tn;$('tmore').textContent=`더 보기 (남은 글 ${L.length-tn}개)`};
 paint.tips=paintTips;let tqt;$('tq').oninput=()=>{clearTimeout(tqt);tqt=setTimeout(()=>{tn=30;paintTips()},180)};$('tord').onclick=()=>{told=!told;paintTips()};$('tmore').onclick=()=>{tn+=30;paintTips()};
+/* 글 추가, 사진 속 글자 읽기 */
+const NEW='새 종류 만들기';let pic=null;const say=t=>{$('tf-s').textContent=t;$('tf-s').hidden=!t};
+const fillKinds=v=>{put($('tf-c'),[...kinds().filter(c=>c!=='책 사진 글자'),NEW].map(c=>h('option',{},c)));$('tf-c').value=v;$('tf-nl').hidden=true};
+$('tf-c').onchange=()=>{const o=$('tf-c').value===NEW;$('tf-nl').hidden=!o;if(o)$('tf-n').focus()};
+$('tadd').onclick=()=>{const o=$('tform').hidden;$('tform').hidden=!o;$('tadd').setAttribute('aria-expanded',o);$('tadd').textContent=o?'닫기':'글 추가';if(o){fillKinds(tc&&tc!=='책 사진 글자'?tc:'마음 인생 글귀');$('tf-t').focus()}};
+const shrink=async(f,max,q)=>{const b=await createImageBitmap(f),r=Math.min(1,max/Math.max(b.width,b.height)),c=h('canvas');c.width=Math.round(b.width*r);c.height=Math.round(b.height*r);c.getContext('2d').drawImage(b,0,0,c.width,c.height);return c.toDataURL('image/jpeg',q)};
+$('tf-p').onchange=async e=>{pic=e.target.files[0]||null;$('tf-kl').hidden=!pic;if(!pic){say('');return}say('사진 속 글자를 읽는 중. 처음 한 번은 조금 걸림');$('tf-b').disabled=true;const f=pic;
+  try{if(!self.Tesseract)await new Promise((y,n)=>{const s=h('script',{src:'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js'});s.onload=y;s.onerror=n;document.head.append(s)});const{data}=await Tesseract.recognize(await shrink(f,1800,.9),'kor+eng');if(f!==pic)return;const x=(data.text||'').replace(/[ \t]+/g,' ').replace(/([가-힣]) (?=[가-힣]\b)/g,'$1').split('\n').map(l=>l.trim()).filter(Boolean).join('\n');if(x){$('tf-t').value=($('tf-t').value.trim()?$('tf-t').value.trim()+'\n':'')+x;say('읽은 글을 한 번 다듬고 저장하기')}else say('사진에서 글자를 찾지 못함. 직접 적기')}catch(err){say('글자를 읽지 못함. 직접 적기')}finally{$('tf-b').disabled=false}};
+$('tform').onsubmit=async e=>{e.preventDefault();const t=$('tf-t').value.trim(),nk=$('tf-c').value===NEW,c=nk?$('tf-n').value.trim().replace(/\s+/g,' '):$('tf-c').value;if(!t||!c){toast(t?'새 종류 이름 적기':'글 적기');$(t?'tf-n':'tf-t').focus();return}
+  const id='u'+nid(),v={t,c,w:$('tf-w').value.trim(),d:today(),at:Date.now()};$('tf-b').disabled=true;try{if(pic&&$('tf-k').checked){v.th=await shrink(pic,240,.7);let f=await shrink(pic,1000,.72);if(f.length>9e5)f=await shrink(pic,800,.6);if(!await save('tipimgs/'+id,{data:f}))return}if(!await save('tips/'+id,v))return}finally{$('tf-b').disabled=false}
+  if(TIPS)TIPS.unshift(tipOf({...v,own:id}));for(const i of['tf-t','tf-w','tf-n','tf-p'])$(i).value='';pic=null;$('tf-kl').hidden=true;say('');$('tadd').click();tc='';told=false;tn=30;$('tq').value='';paintTips();toast('저장 완료')};
 const around=(s,q)=>{const i=Math.max(0,...q.map(w=>s.toLowerCase().indexOf(w)).filter(i=>i>=0).slice(0,1));const a=Math.max(0,i-30);return (a?'…':'')+s.slice(a,a+110).replace(/\s+/g,' ')+(a+110<s.length?'…':'')};
 
 /* 찾기 */
@@ -389,7 +418,7 @@ const gate=(m,...c)=>{$('app').hidden=true;$('gatebox').hidden=false;$('gmsg').t
 const login=async()=>{try{await auth.signInWithPopup(prov())}catch(e){$('gmsg').textContent=pop(e)}};
 const lbtn=t=>h('button',{class:'b k',type:'button',onclick:login},t);
 const old=()=>h('p',{class:'m',style:'margin-top:26px'},h('a',{href:OLD},'예전 교무수첩(클로드 로그인) 열기'));
-const KEYS=[...Object.keys(C),'tips','config'];
+const KEYS=[...Object.keys(C),'tips','tipimgs','config'];
 $('backup').onclick=async()=>{const docs=[];for(const k of KEYS)for(const d of(await db.collection(k).get()).docs)docs.push([k+'/'+d.id,d.data()]);dl.save({filename:`교무수첩_백업_${today()}.json`,data:new Blob([JSON.stringify({kind:'planner',v:1,docs})],{type:'application/json'})});toast('백업 파일 내려받기 시작')};
 $('logout').onclick=async()=>{await flush();setTok(null);await auth.signOut();location.hash='';location.reload()};
 const importFile=async f=>{let j;try{j=JSON.parse(await f.text())}catch(e){}if(j?.kind!=='planner'||!Array.isArray(j.docs)){$('gmsg').textContent='교무수첩 자료 파일이 아님. 받은 파일을 다시 고르기';return}
